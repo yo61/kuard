@@ -87,8 +87,14 @@ Exact tags did not stop the drift on a major. #85 (2026-10-28) moved `Dockerfile
 of the 14-day major gate, and 26 was not yet LTS. CI's `NODE_VERSION` (`node-version`
 datasource) got no 26 PR until #99 (2026-11-11), 14 days after 26.13.0, the first LTS release.
 In between, #91 moved CI within 24 to 24.22.2, so main built the image on 26 and tested on 24
-for two weeks. Hypothesis, unconfirmed: the `node-version` datasource offers only LTS majors,
-the docker datasource offers any major, and the docker tag carried no timestamp for the gate.
+for two weeks. Hypothesis, unconfirmed: the `node-version` datasource offers only LTS majors
+and the docker datasource offers any major. Confirmed on #114 (2026-12-01), which moved the
+image to 26.14.0 a day after release while `NODE_VERSION` was held by the 7-day gate: the
+docker update had no release date. Docker Hub's tags API refuses anonymous requests past page
+10, Renovate then falls back to the registry tag list, which has no dates, and an undated
+release passes under `timestamp-optional`. yo61/infrastructure#120 caps the paging so the date
+survives. The two dates still differ (nodejs.org's release day, Hub's `tag_last_pushed`), so
+the pins can clear the gate on different days and a split PR stays possible.
 The `pins-agree` prek hook (yo61/precommit-hooks, groups in `.pins-agree.toml`) now fails a PR
 that leaves the two pins apart, in CI's `prek hooks` job, so a split update has to be paired by
 hand before merge.
