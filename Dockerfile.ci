@@ -50,7 +50,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # Pinned rather than bare `alpine`: this is the base of the published
 # ghcr.io/yo61/kuard image, and an unpinned tag both drifts silently between
 # builds and gives Renovate no version to bump.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 USER nobody:nobody
 COPY --from=build /kuard /kuard
 CMD ["/kuard"]
