@@ -26,8 +26,8 @@ repos:
         entry: gofmt -w
         language: system
         types: [go]
-      - id: jactionlint
-        name: jactionlint
-        entry: jactionlint
+      - id: arbitre
+        name: arbitre
+        entry: arbitre
         language: system
         files: ^\.github/(workflows/.*|dependabot)\.ya?ml$

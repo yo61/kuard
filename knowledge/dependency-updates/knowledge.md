@@ -99,14 +99,14 @@ The `pins-agree` prek hook (yo61/precommit-hooks, groups in `.pins-agree.toml`) 
 that leaves the two pins apart, in CI's `prek hooks` job, so a split update has to be paired by
 hand before merge.
 
-## Workflows are linted by jactionlint, not actionlint
+## Workflows are linted by arbitre, not actionlint
 
-kuard uses `jdx/jactionlint`, pinned in `mise.toml` as `"github:jdx/jactionlint"` (Renovate's mise
-manager updates it from GitHub releases). kuard moved first, from `rhysd/actionlint`; see
-`../../decisions/2026-10-15-jactionlint.md`, and yo61/global's
+kuard uses `jdx/arbitre`, pinned in `mise.toml` as `"github:jdx/arbitre"` (Renovate's mise
+manager updates it from GitHub releases). It is jactionlint renamed: v3.0.0 renamed the binary,
+its config file and its `JACTIONLINT_*` variables and kept the rules, so the decision
+`../../decisions/2026-10-15-jactionlint.md` still applies, as does yo61/global's
 `decisions/2026-10-15-jactionlint-org-wide.md` for the other repositories. Its config is
-`.github/jactionlint.yaml`; jactionlint also reads `actionlint.yaml`, and one without a `profile`
-runs the stricter `default` profile. `jactionlint --init-config` writes the config file into
-`.github/` even when `-c` names another file. kuard runs the `default` profile; how to migrate
-another repository, and the fixes kuard's findings needed, are in yo61/global's
-`docs/jactionlint-migration.md`.
+`.github/arbitre.yaml`; arbitre also reads `actionlint.yaml`, and one without a `profile` runs
+the stricter `default` profile. `arbitre --init-config` writes `.github/arbitre.yaml`. kuard
+runs the `default` profile; how to migrate another repository, and the fixes kuard's findings
+needed, are in yo61/global's `docs/jactionlint-migration.md`.

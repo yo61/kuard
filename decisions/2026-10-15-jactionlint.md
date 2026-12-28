@@ -36,3 +36,10 @@ the linter without changing the workflows; moving to `default` comes with those 
 ## Supersedes
 
 For kuard only: item 3 of `yo61/github-repos/decisions/2026-10-09-yo61-dependency-update-remediation.md`.
+
+## Amendment, 2026-12-28: jactionlint is now arbitre
+
+jactionlint v3.0.0 renamed the tool `jdx/arbitre` and kept its rules, config keys and exit
+statuses. kuard follows the rename: `mise.toml` pins `github:jdx/arbitre`, the config is
+`.github/arbitre.yaml`, the hook and `task lint:workflows` run `arbitre`, and CI sets
+`ARBITRE_ONLINE`. The choice above is unchanged.
